@@ -1,14 +1,17 @@
 <header class="masthead">
   <div class="masthead-inner">
-    <a class="brand-link" href="/">
-      <img class="brand-avatar" src="/media/avatar.jpg" alt="" width="28" height="28" decoding="async">
-      <span class="brand-name">{{ site.title }}</span>
-    </a>
-    <div class="masthead-meta">
-      <span class="status-tag"><span class="pulse-dot" aria-hidden="true"></span><span>{{ site.tagline }}</span></span>
-      <nav aria-label="Contact">
-        <a href="https://x.com/{{ site.x_handle }}" rel="me" aria-label="@{{ site.x_handle }} on X">@{{ site.x_handle }}</a>
-      </nav>
+    <div class="masthead-id">
+      <a class="brand-link" href="/">
+        <img class="brand-avatar" src="/media/avatar.jpg" alt="" width="32" height="32" decoding="async">
+        <span class="brand-name">{{ site.title }}</span>
+      </a>
+      <p class="brand-bio">
+        <span>{{ site.bio_line1 }}</span>
+        <span class="bio-sub"><span class="pulse-dot" aria-hidden="true"></span><span>{{ site.bio_line2 }}</span></span>
+      </p>
     </div>
+    <nav class="masthead-nav" aria-label="Contact">
+      <a href="https://x.com/{{ site.x_handle }}" rel="me" aria-label="@{{ site.x_handle }} on X">@{{ site.x_handle }}</a>
+    </nav>
   </div>
 </header>

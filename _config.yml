@@ -1,7 +1,9 @@
 # Site settings
 title: Marco Marchesi
 tagline: Inventor
-description: Marco Marchesi, inventor.
+bio_line1: "Inventor. I made the first commercial AI-generated image in 2017 (the birth of AI slop?)"
+bio_line2: "Cooking something new."
+description: "Inventor. I made the first commercial AI-generated image in 2017 (the birth of AI slop?) Cooking something new."
 baseurl: ""
 url: "https://marcomarchesi.github.io"
 x_handle: thatrtx
