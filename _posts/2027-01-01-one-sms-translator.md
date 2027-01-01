@@ -15,7 +15,7 @@ published: true
 One text message, 160 characters long. Before it arrives, the app on the phone knows no Italian. After it arrives, the phone can turn thousands of English sentences into Italian, with no internet connection.
 
 <figure class="wide">
-<video controls playsinline preload="metadata" poster="/media/sms-translator-poster.jpg" src="/media/sms-translator.mp4"></video>
+<video controls playsinline preload="none" poster="/media/sms-translator-poster.jpg" src="/media/sms-translator.mp4"></video>
 <figcaption>The whole story in 90 seconds. Captions only, no sound.</figcaption>
 </figure>
 
@@ -26,7 +26,7 @@ One text message, 160 characters long. Before it arrives, the app on the phone k
 <figcaption>The actual message. It looks like noise because no space is wasted.</figcaption>
 </figure>
 
-It isn't one translated sentence in disguise. It holds 250 nouns, 108 other words, and the endings and forms needed to put them together. Everything Italian that the phone ever says comes from these 160 characters.
+It isn't one translated sentence in disguise. It holds 250 nouns, 108 other words, and the endings and grammar switches needed to put them together. Everything Italian that the phone ever says comes from these 160 characters.
 
 <fieldset class="try">
 <legend>Pick a sentence to see its answer</legend>
@@ -44,9 +44,14 @@ These are real answers from the translator, recorded here so you can look throug
 
 ## How do you fit a language in a text?
 
-You don't, if you write it out. The Italian words alone would fill about 15 messages. I had one, which works out at roughly 1,100 yes-or-no answers. So I needed shortcuts.
+You don't, if you write it out. The Italian words alone would fill about 15 messages. A standard GSM-7 text holds 160 characters — 140 packed bytes, or **1,108 usable yes-or-no answers** once you leave room for clean alphabet encoding. So the entire design is about spending every bit only where Italian surprises you.
 
-**Guess from the family.** The app already knows some of Italian's relatives, such as Spanish, French and Portuguese. If night is *noche*, *nuit* and *noite*, then *notte* is an easy guess. The message only has to say "yes, carry on". A word like *spiaggia* looks nothing like *playa*, *plage* or *praia*, so it has to be spelled out.
+<figure class="wide">
+<img src="/media/sms-pipeline.svg" alt="System split showing the 3.1 MB zero-Italian phone app combined with the 1,108-bit 160-character SMS to produce an offline English-Italian translator" loading="lazy" decoding="async">
+<figcaption>What lives on the phone before the text arrives (3.1 MB, zero Italian) versus what travels inside the single 160-character SMS (1,108 bits).</figcaption>
+</figure>
+
+**Guess from the family.** The preinstalled app (about 3.1 MB) contains zero Italian, but it does know 23 related Romance languages — such as Spanish, French, Portuguese, Latin and regional relatives — plus a spelling model trained only on stand-in languages. If night is *noche*, *nuit* and *noite*, then *notte* is an easy guess. The message only has to say "yes, carry on", spending roughly one bit. A word like *spiaggia* looks nothing like *playa*, *plage* or *praia*, so arithmetic coding has to spell it out bit by bit.
 
 <figure class="cost">
 <div class="easy"><b>notte<small>night</small></b><i aria-hidden="true"><u></u></i></div>
@@ -54,11 +59,11 @@ You don't, if you write it out. The Italian words alone would fill about 15 mess
 <figcaption>Space used in the message, in yes-or-no answers: about 1 for notte, about 24 for spiaggia. I kept the beach anyway. What is Italy without it?</figcaption>
 </figure>
 
-**Agree on the list first.** Sender and phone share the same numbered list of English words. The message never spends space on English. It only fills in the Italian side.
+**Agree on the list first.** Sender and phone share the same numbered list of English words. The message never spends a single bit on English; it only fills in the Italian side in agreed order.
 
-**Teach patterns, not phrases.** Once the phone knows how to say "Can I leave my bag here?", it can swap the bag for a key or a bicycle. One pattern and 250 nouns go a long way.
+**Teach patterns and switches, not phrases.** Rather than hardcoding Italian grammar in the app, the phone holds a menu of grammatical switches — word order, articles, verb endings, politeness and negation patterns — each with working alternatives. A handful of bits in the SMS flips those switches to Italian, so one pattern like "Can I leave my ___ here?" immediately works across all 250 nouns.
 
-It also works backwards. When someone answers *Il museo chiude alle sei*, the phone can tell you that the museum closes at six.
+It also works backwards. Once the phone decodes the Italian vocabulary and endings from the text, it can parse replies from locals — so when someone answers *Il museo chiude alle sei*, the phone tells you that the museum closes at six.
 
 ## What it can't do
 
@@ -67,8 +72,8 @@ This is a pocket translator, not a replacement for the big ones.
 - My latest test used 200 new, freely worded requests. It answered 84 of them. When it can't help, it says so and suggests the closest thing it can say.
 - Some answers are simpler than the question. It always shows what it actually said in English, so you can check.
 - Long replies from locals come out word by word, and some of those words are guesses. I wouldn't trust a guess about medicine, allergies or money.
-- The app itself is not in the message. It takes a few megabytes, and it includes the related languages and the rules for understanding English. All the Italian is in the message.
-- For now it runs as a page in the browser that works offline. It isn't yet a phone app that picks up texts by itself.
+- The app itself is not in the message. It takes about 3.1 megabytes, and it includes English grammar, the related languages and the switch alternatives. All the Italian is in the message, though close relatives like Corsican and Sicilian naturally share many spellings with Italian.
+- For now it runs as a self-contained browser page that works offline. It has not been tested over a live mobile carrier or built as a phone app that intercepts incoming texts automatically.
 
 ## Why do it?
 

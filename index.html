@@ -19,11 +19,11 @@ layout: default
       </div>
       {% if post.hero %}
       <a class="hero-plate is-hero" href="{{ post.url }}" aria-label="{{ post.title | escape }}">
-        <img src="{{ post.hero }}" alt="{{ post.hero_alt | escape }}">
+        <img src="{{ post.hero }}" alt="{{ post.hero_alt | escape }}" decoding="async" fetchpriority="high">
       </a>
       {% elsif post.art %}
       <a class="hero-plate is-art" href="{{ post.url }}" aria-label="{{ post.title | escape }}">
-        <img src="{{ post.art }}" alt="{{ post.art_alt | escape }}">
+        <img src="{{ post.art }}" alt="{{ post.art_alt | escape }}" decoding="async" fetchpriority="high">
       </a>
       {% endif %}
     </div>
@@ -51,11 +51,11 @@ layout: default
           </div>
           {% if post.art %}
           <div class="tile-art">
-            <img src="{{ post.art }}" alt="" loading="lazy">
+            <img src="{{ post.art }}" alt="" loading="lazy" decoding="async">
           </div>
           {% elsif post.hero %}
           <div class="tile-art is-photo">
-            <img src="{{ post.hero }}" alt="" loading="lazy">
+            <img src="{{ post.hero }}" alt="" loading="lazy" decoding="async">
           </div>
           {% endif %}
           <h3>{{ post.title }}</h3>

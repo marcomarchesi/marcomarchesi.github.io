@@ -15,11 +15,11 @@ layout: default
         </div>
         {% if page.hero %}
         <div class="post-plate is-hero">
-          <img src="{{ page.hero }}" alt="{{ page.hero_alt | escape }}">
+          <img src="{{ page.hero }}" alt="{{ page.hero_alt | escape }}" decoding="async" fetchpriority="high">
         </div>
         {% elsif page.art %}
         <div class="post-plate is-art">
-          <img src="{{ page.art }}" alt="{{ page.art_alt | escape }}">
+          <img src="{{ page.art }}" alt="{{ page.art_alt | escape }}" decoding="async" fetchpriority="high">
         </div>
         {% endif %}
       </div>
