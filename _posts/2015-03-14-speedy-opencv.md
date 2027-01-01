@@ -3,7 +3,7 @@ layout: post
 title: speedy OpenCV
 categories: opencv computer vision
 tags: []
-published: True
+published: false
 
 ---
 
