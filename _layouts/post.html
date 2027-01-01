@@ -2,13 +2,54 @@
 layout: default
 ---
 <article class="post">
-<header class="card{% if page.hero %} scene{% endif %}{% if page.art %} drawn{% endif %}{% if page.dark_text %} dark{% endif %}"{% if page.color %} style="background-color:{{ page.color }}"{% endif %}>
-{% if page.hero %}<img src="{{ page.hero }}" alt="{{ page.hero_alt | escape }}">{% endif %}
-{% if page.art %}<img src="{{ page.art }}" alt="{{ page.art_alt | escape }}">{% endif %}
-<h1>{{ page.title }}</h1>
-<time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%-d %B %Y" }}</time>
-</header>
-<div class="text">
+  <header class="post-head">
+    <div class="wrap">
+      <div class="post-nav-bar">
+        <a class="back-link" href="/">← All writing</a>
+        <time class="kicker" datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%-d %B %Y" }}</time>
+      </div>
+      <div class="post-head-grid{% unless page.hero or page.art %} no-media{% endunless %}">
+        <div class="post-head-copy">
+          <h1>{{ page.title }}</h1>
+          {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+        </div>
+        {% if page.hero %}
+        <div class="post-plate is-hero">
+          <img src="{{ page.hero }}" alt="{{ page.hero_alt | escape }}">
+        </div>
+        {% elsif page.art %}
+        <div class="post-plate is-art">
+          <img src="{{ page.art }}" alt="{{ page.art_alt | escape }}">
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="text">
 {{ content }}
-</div>
+  </div>
+
+  {% if page.previous or page.next %}
+  <nav class="post-pager" aria-label="More posts">
+    <div class="wrap">
+      <div class="pager-grid">
+        {% if page.next %}
+        <a class="pager-item" href="{{ page.next.url }}">
+          <span class="kicker">← Newer</span>
+          <span class="pager-title">{{ page.next.title }}</span>
+        </a>
+        {% else %}
+        <div class="pager-item is-empty" aria-hidden="true"></div>
+        {% endif %}
+        {% if page.previous %}
+        <a class="pager-item is-next" href="{{ page.previous.url }}">
+          <span class="kicker">Older →</span>
+          <span class="pager-title">{{ page.previous.title }}</span>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+  {% endif %}
 </article>

@@ -1,12 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 {% include head.html %}
 <body>
-<a class="skip" href="#main">Skip to content</a>
-{% include header.html %}
-<main id="main">
+  <a class="skip" href="#main">Skip to content</a>
+  {% include header.html %}
+  <main id="main">
 {{ content }}
-</main>
-{% if page.layout == "post" %}{% include footer.html %}{% endif %}
+  </main>
+  {% include footer.html %}
+  <script>
+    (()=>{
+      const t=document.createElement('canvas');t.width=t.height=192;
+      const g=t.getContext('2d');if(!g)return;
+      const d=g.createImageData(192,192);
+      for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*256;d.data[i+3]=255;}
+      g.putImageData(d,0,0);
+      document.body.style.setProperty('--grain','url('+t.toDataURL()+')');
+      const s=()=>document.body.style.setProperty('--tile',192/(window.devicePixelRatio||1)+'px');
+      s();window.addEventListener('resize',s);
+    })();
+  </script>
 </body>
 </html>

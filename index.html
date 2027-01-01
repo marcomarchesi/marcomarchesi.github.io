@@ -2,21 +2,69 @@
 layout: default
 ---
 {% for post in site.posts limit:1 %}
-<a class="card{% if post.hero %} scene{% endif %}{% if post.art %} drawn{% endif %}{% if post.dark_text %} dark{% endif %}" href="{{ post.url }}"{% if post.color %} style="background-color:{{ post.color }}"{% endif %}>
-{% if post.hero %}<img src="{{ post.hero }}" alt="{{ post.hero_alt | escape }}">{% endif %}
-{% if post.art %}<img src="{{ post.art }}" alt="{{ post.art_alt | escape }}">{% endif %}
-<h1>{{ post.title }}</h1>
-<p class="end"><time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%-d %B %Y" }}</time>
-{% if post.invite %}<span class="go">{{ post.invite }}</span>{% endif %}</p>
-</a>
+<section class="hero" aria-label="Featured post">
+  <div class="wrap">
+    <div class="hero-grid{% unless post.hero or post.art %} no-media{% endunless %}">
+      <div class="hero-copy">
+        <p class="kicker">
+          <span class="kicker-accent">Latest</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%-d %B %Y" }}</time>
+        </p>
+        <h1><a href="{{ post.url }}">{{ post.title }}</a></h1>
+        {% if post.summary %}<p class="lead">{{ post.summary }}</p>{% endif %}
+        <div class="hero-actions">
+          <a class="btn-primary" href="{{ post.url }}">{{ post.invite | default: "Read note" }} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      {% if post.hero %}
+      <a class="hero-plate is-hero" href="{{ post.url }}" aria-label="{{ post.title | escape }}">
+        <img src="{{ post.hero }}" alt="{{ post.hero_alt | escape }}">
+      </a>
+      {% elsif post.art %}
+      <a class="hero-plate is-art" href="{{ post.url }}" aria-label="{{ post.title | escape }}">
+        <img src="{{ post.art }}" alt="{{ post.art_alt | escape }}">
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
 {% endfor %}
-{% if site.posts.size > 1 %}<section class="more" aria-label="Earlier posts">
-{% for post in site.posts offset:1 %}
-<a class="tile{% if post.dark_text %} dark{% endif %}" href="{{ post.url }}"{% if post.color %} style="background-color:{{ post.color }}"{% endif %}>
-{% if post.art %}<img src="{{ post.art }}" alt="" loading="lazy">{% endif %}
-<h2>{{ post.title }}</h2>
-<p>{{ post.summary }}</p>
-<time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%-d %B %Y" }}</time>
-</a>
-{% endfor %}
-</section>{% endif %}
+
+{% if site.posts.size > 1 %}
+<section class="archive" aria-label="Earlier posts">
+  <div class="wrap">
+    <div class="archive-head">
+      <div>
+        <p class="kicker kicker-accent">Archive</p>
+        <h2>Selected <em>notes</em></h2>
+      </div>
+      <p class="kicker">{{ site.posts.size | minus: 1 }} projects</p>
+    </div>
+    <div class="grid-frame">
+      <div class="archive-grid">
+        {% for post in site.posts offset:1 %}
+        <a class="tile" href="{{ post.url }}">
+          <div class="tile-meta">
+            <span class="tile-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+            <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%-d %b %Y" }}</time>
+          </div>
+          {% if post.art %}
+          <div class="tile-art">
+            <img src="{{ post.art }}" alt="" loading="lazy">
+          </div>
+          {% elsif post.hero %}
+          <div class="tile-art is-photo">
+            <img src="{{ post.hero }}" alt="" loading="lazy">
+          </div>
+          {% endif %}
+          <h3>{{ post.title }}</h3>
+          {% if post.summary %}<p class="tile-summary">{{ post.summary }}</p>{% endif %}
+          <span class="tile-link">Read note <span aria-hidden="true">→</span></span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

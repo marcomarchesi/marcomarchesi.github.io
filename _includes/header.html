@@ -1,5 +1,16 @@
 <header class="masthead">
-  <a class="name" href="/">{{ site.title }}</a>
-  <p class="role">{{ site.tagline }}</p>
-  <nav aria-label="Contact"><a href="https://x.com/{{ site.x_handle }}" rel="me" aria-label="@{{ site.x_handle }} on X">@{{ site.x_handle }}</a></nav>
+  <div class="masthead-inner">
+    <a class="brand-link" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 19V5h3.2L12 12.6 16.8 5H20v14h-3V10.4L12 18l-5-7.6V19z"/></svg>
+      </span>
+      <span class="brand-name">{{ site.title }}</span>
+    </a>
+    <div class="masthead-meta">
+      <span class="status-tag"><span class="pulse-dot" aria-hidden="true"></span><span>{{ site.tagline }}</span></span>
+      <nav aria-label="Contact">
+        <a href="https://x.com/{{ site.x_handle }}" rel="me" aria-label="@{{ site.x_handle }} on X">@{{ site.x_handle }}</a>
+      </nav>
+    </div>
+  </div>
 </header>
